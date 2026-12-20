@@ -145,10 +145,6 @@
   .row.sum .t { font-size: 16px; }
   .row.sum .d { color: var(--accent-d); font-variant-numeric: tabular-nums; }
   .row.sum .a { font-size: 30px; line-height: 1.1; font-weight: 700; color: var(--accent-d); letter-spacing: -.01em; }
-  .row.buy { display: block; position: relative; border-top: 0; margin-top: 10px; padding: 12px 16px; background: #f6f7f9; border-radius: 14px; }
-  .row.buy .t { font-size: 14px; font-weight: 600; color: var(--ink2); padding-right: 92px; }
-  .row.buy .w { margin-top: 1px; }
-  .row.buy .a { position: absolute; top: 11px; right: 16px; margin: 0; font-size: 15px; color: var(--ink2); }
   .fine { margin-top: 14px; font-size: 13px; line-height: 1.6; color: var(--muted); }
 
   /* ---------- 表单 ---------- */
@@ -411,7 +407,7 @@
   buy.appendChild(link);
   $("rentPts").appendChild(buy);
   point("安装部署费 <b>" + S.usd(S.deployFee) + "</b>，一次性收取。");
-  point("机器随时可以买走：买断价 = 机器含税价 <b>" + S.usd(S.machineCost()) + "</b> − 你已付的租金。");  $("wxId").textContent = S.wechatId;
+  $("wxId").textContent = S.wechatId;
 
   function option(kind, group, value, checked, inner) {
     var l = document.createElement("label");
@@ -495,7 +491,6 @@
     items().forEach(function (it) { box.appendChild(line("", it[0], it[1] + "。", it[3] + "。", S.usd(it[2]))); });
     box.appendChild(line("subtotal", "美元小计", "", "", S.usd(c.usd)));
     box.appendChild(line("sum", "合计", S.usd(c.usd) + " × 汇率 " + S.fx, "", S.yuan(c.rmb)));
-    box.appendChild(line("buy", "租满 " + state.months + " 个月时的买断价", "", "想把机器买走时另付，不含在合计里", S.usd(c.buyout)));
     $("sumLabel").textContent = "预付 " + state.months + " 个月 · " + S.usd(c.usd);
     $("sumTotal").textContent = S.yuan(c.rmb);
   }
@@ -558,8 +553,7 @@
     lines.push(
       "————————",
       "美元小计：" + S.usd(c.usd),
-      "合计：" + S.yuan(c.rmb) + "（汇率 " + S.fx + "，预付 " + state.months + " 个月）",
-      "租满 " + state.months + " 个月时的买断价：" + S.usd(c.buyout) + "（不含在合计里）"
+      "合计：" + S.yuan(c.rmb) + "（汇率 " + S.fx + "，预付 " + state.months + " 个月）"
     );
     if (note) lines.push("备注：" + note);
     lines.push("生成日期：" + ymd(now, "-") + "，" + S.validDays + " 天内有效");
