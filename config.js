@@ -26,15 +26,16 @@ window.SHOP = {
   },
 
   deployFee: 15,           // 安装部署费，一次性
-  misc: 3,                 // 每月电费和网络分摊
-  parts: 2,                // 每月配件分摊（HDMI 假负载、网线等）
-  serviceFee: 20,          // 每人每月服务费（你的利润）
+  misc: 3.15,              // 每月电费和网络分摊
+  parts: 2.2,              // 每月配件分摊（HDMI 假负载、网线等）
+  serviceFee: 22.5,        // 每人每月服务费（你的利润）
 
   // AI 订阅：list 是官方月费，税按 subTaxRate 自动算。第一项是默认选中的。
   subTaxRate: 0.092,       // 订阅的销售税率，按你实际账单改
   plans: [
     { id: "plus", name: "任意 AI $20 月租方案",  list: 20,  desc: "任选一个 AI 的 $20 档订阅，适合日常使用" },
     { id: "pro",  name: "任意 AI $100 月租方案", list: 100, desc: "任选一个 AI 的 $100 档订阅，适合重度使用" },
+    { id: "max",  name: "任意 AI $200 月租方案", list: 200, desc: "任选一个 AI 的 $200 档订阅，适合高强度使用" },
     { id: "none", name: "不需要提供 AI 账号",   list: 0,   desc: "用你自己已有的 AI 账号，不收订阅费和账号使用费" }
   ],
   accountFee: 10,          // 需要代开 AI 账号时每月另收的账号使用费，付给负责开通和维护账号的人（选“不需要”时不收）
