@@ -21,8 +21,7 @@ window.SHOP = {
     name: "Mac mini 租赁",
     spec: "Apple M6 芯片 · 16GB 内存 · 256GB 固态硬盘",
     schedule: [0, 25],     // 第 1 个月免费，第 2 个月体验价
-    regular: 50,
-    buyoutMonths: 12       // 租满这么多个月后可补残值买走
+    regular: 50
   },
 
   deployFee: 15,           // 安装部署费，一次性

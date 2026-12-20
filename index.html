@@ -379,7 +379,7 @@
 </div>
 
 <!-- 改了 config.js 就把 v 后面的数字加 1，客人的浏览器才会马上拿到新价格 -->
-<script src="config.js?v=8"></script>
+<script src="config.js?v=9"></script>
 <script>
 (function () {
   var S = window.SHOP, $ = function (id) { return document.getElementById(id); };
@@ -411,9 +411,7 @@
   buy.appendChild(link);
   $("rentPts").appendChild(buy);
   point("安装部署费 <b>" + S.usd(S.deployFee) + "</b>，一次性收取。");
-  point("机器随时可以买走：买断价 = 机器含税价 <b>" + S.usd(S.machineCost()) + "</b> − 你已付的租金。");
-  point("租满 " + R.buyoutMonths + " 个月，补 <b>" + S.usd(S.buyout(R.buyoutMonths)) + "</b> 残值就可以把机器买走。");
-  $("wxId").textContent = S.wechatId;
+  point("机器随时可以买走：买断价 = 机器含税价 <b>" + S.usd(S.machineCost()) + "</b> − 你已付的租金。");  $("wxId").textContent = S.wechatId;
 
   function option(kind, group, value, checked, inner) {
     var l = document.createElement("label");
