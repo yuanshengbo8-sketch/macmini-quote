@@ -139,6 +139,9 @@
   .row .d { margin-top: 2px; font-size: 13px; line-height: 1.55; color: var(--ink2); }
   .row .w { font-size: 13px; line-height: 1.55; color: var(--muted); }
   .row .a { flex: none; margin-left: 14px; font-size: 16px; line-height: 1.4; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .row.after { border-top: 0; padding: 10px 16px 0; }
+  .row.after .t { font-size: 14px; }
+  .row.after .a { display: none; }
   .row.subtotal { align-items: center; }
   .row.subtotal .t { font-weight: 400; color: var(--ink2); }
   .row.sum { align-items: center; border-top: 0; margin-top: 2px; padding: 14px 16px; background: var(--accent-soft); border-radius: 14px; }
@@ -166,6 +169,8 @@
   .notes { margin: 12px 4px 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
   .notes li { position: relative; padding-left: 22px; margin-top: 4px; }
   .notes li:before { content: ""; position: absolute; left: 0; top: 3px; width: 15px; height: 15px; background-repeat: no-repeat; background-size: 15px 15px; }
+  .notes b { color: var(--ink2); font-weight: 600; }
+  .notes .dot:before { left: 5px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: #9aa3ad; }
   .notes .lock:before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2369727e' stroke-width='1.400' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='10' height='7' rx='1.800'/%3E%3Cpath d='M5.300 7V5.200a2.700 2.700 0 015.400 0V7'/%3E%3C/svg%3E"); }
   .notes .clock:before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2369727e' stroke-width='1.400' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M8 4.800V8l2.200 1.400'/%3E%3C/svg%3E"); }
 
@@ -295,7 +300,7 @@
   <ol class="steps card">
     <li><span class="n">1</span><b>选服务</b>在本页选好订阅和时长</li>
     <li><span class="n">2</span><b>发报价单</b>复制报价单，微信发给我</li>
-    <li><span class="n">3</span><b>付款开通</b>付款后为你购机、开账号</li>
+    <li><span class="n">3</span><b>付款开通</b>付首月后为你购机、开账号</li>
   </ol>
 
   <div class="flow">
@@ -318,7 +323,7 @@
     </section>
 
     <section id="termSec">
-      <div class="sec-h"><h2>预付时长</h2><span class="hint">单选</span></div>
+      <div class="sec-h"><h2>预计使用时长</h2><span class="hint">只用来估算，按月付款</span></div>
       <div class="terms" id="terms"></div>
     </section>
 
@@ -328,6 +333,11 @@
         <div id="lines"></div>
         <p class="fine">所有价格先按美元计算，最后按汇率 <span id="fx"></span> 折算成人民币。</p>
       </div>
+      <ul class="notes">
+        <li class="dot"><b>按月付款。</b>上面选的时长只用来估算，费用每月付一次，按当月汇率折算成人民币。之后费用如有调整，会提前告诉你。</li>
+        <li class="dot"><b>账号封停由你承担。</b>AI 账号如果被平台封停，已付的订阅费不退；重新开通需要再付当月的订阅费和账号使用费。</li>
+        <li class="dot"><b>远程桌面软件自己购买。</b>连接用的 <span id="remoteName"></span> 需要你自己向软件方付费，约 <span id="remoteRmb"></span>/月，不含在以上费用里。</li>
+      </ul>
     </section>
 
     <section id="info">
@@ -375,7 +385,7 @@
 </div>
 
 <!-- 改了 config.js 就把 v 后面的数字加 1，客人的浏览器才会马上拿到新价格 -->
-<script src="config.js?v=9"></script>
+<script src="config.js?v=10"></script>
 <script>
 (function () {
   var S = window.SHOP, $ = function (id) { return document.getElementById(id); };
@@ -408,6 +418,8 @@
   $("rentPts").appendChild(buy);
   point("安装部署费 <b>" + S.usd(S.deployFee) + "</b>，一次性收取。");
   $("wxId").textContent = S.wechatId;
+  $("remoteName").textContent = S.remote.name;
+  $("remoteRmb").textContent = S.yuan(S.remote.rmb);
 
   function option(kind, group, value, checked, inner) {
     var l = document.createElement("label");
@@ -459,16 +471,25 @@
   }
   var machineDesc = "机器在 " + M.source + " 购入：标价 " + S.usd(M.price) + " + 销售税 " + S.usd(S.machineTax()) + " = " + S.usd(S.machineCost());
 
-  // 当前选择对应的收费项：[名称, 说明, 美元金额]
+  // 当前选择对应的收费项：[名称, 怎么收, 首月金额（美元）, 为什么收]
   function items() {
-    var n = state.months, c = S.calc(state.plan, n), p = S.plan(state.plan), x = " × " + n + " 个月";
-    var list = [[R.name + x, rentDesc(n), c.rent, machineDesc]];
-    if (p.list) list.push([p.name + x, (p.tax ? "官方价 " + S.usd(p.list) + " + 税约 " + S.usd(p.tax) + "，" : "") + "每月 " + S.usd(c.subMonthly), c.sub, "按官方价代付，不加价"]);
-    if (c.acct) list.push(["账号使用费" + x, "每月 " + S.usd(S.accountFee), c.acct, "AI 账号由我提供和维护"]);
-    list.push(["电费和网络" + x, "每月 " + S.usd(S.misc), c.misc, "机器 24 小时开机的电费和网络分摊"]);
-    list.push(["服务费" + x, "每月 " + S.usd(S.serviceFee), c.fee, "日常维护和售后，这是我的利润"]);
-    list.push(["安装部署费", "一次性", c.deploy, "装机、系统设置和远程调试"]);
+    var p = S.plan(state.plan), c = S.calc(state.plan, state.months);
+    var list = [[R.name, rentDesc(R.schedule.length + 1), S.rentOf(1), machineDesc]];
+    if (p.list) list.push([p.name, "每月 " + S.usd(c.subMonthly) + (p.tax ? "（官方价 " + S.usd(p.list) + " + 税约 " + S.usd(p.tax) + "）" : ""), c.subMonthly, "按官方价代付，不加价"]);
+    if (c.acct) list.push(["账号使用费", "每月 " + S.usd(S.accountFee), S.accountFee, "付给负责开通账号、处理登录和付款的人"]);
+    list.push(["电费和网络", "每月 " + S.usd(S.misc), S.misc, "机器 24 小时开机的电费和网络分摊"]);
+    list.push(["配件", "每月 " + S.usd(S.parts), S.parts, "显示接口假负载、网线等配件的分摊"]);
+    list.push(["服务费", "每月 " + S.usd(S.serviceFee), S.serviceFee, "日常维护和售后，这是我的利润"]);
+    list.push(["安装部署费", S.usd(S.deployFee) + "，一次性，首月付", S.deployFee, "装机、系统设置和远程调试"]);
     return list;
+  }
+
+  // 首月之后每个月要付多少，例如“第 2 个月 $81.84，第 3 个月起每月 $106.84”
+  function laterDesc() {
+    var parts = [], n = R.schedule.length;
+    for (var m = 2; m <= n; m++) parts.push("第 " + m + " 个月 " + S.usd(S.monthTotal(state.plan, m)));
+    parts.push("第 " + (n + 1) + " 个月起每月 " + S.usd(S.monthTotal(state.plan, n + 1)));
+    return parts.join("，");
   }
 
   // 明细的一行：名称 + 怎么算的（desc）+ 为什么收（why），右边是金额
@@ -488,11 +509,14 @@
   function refresh() {
     var c = S.calc(state.plan, state.months), box = $("lines");
     box.textContent = "";
-    items().forEach(function (it) { box.appendChild(line("", it[0], it[1] + "。", it[3] + "。", S.usd(it[2]))); });
-    box.appendChild(line("subtotal", "美元小计", "", "", S.usd(c.usd)));
-    box.appendChild(line("sum", "合计", S.usd(c.usd) + " × 汇率 " + S.fx, "", S.yuan(c.rmb)));
-    $("sumLabel").textContent = "预付 " + state.months + " 个月 · " + S.usd(c.usd);
-    $("sumTotal").textContent = S.yuan(c.rmb);
+    items().forEach(function (it) { box.appendChild(line("", it[0], it[1] + "。", it[3] + "。", it[2] ? S.usd(it[2]) : "首月免费")); });
+    box.appendChild(line("subtotal", "首月美元小计", "", "", S.usd(c.first)));
+    box.appendChild(line("sum", "首月应付", S.usd(c.first) + " × 汇率 " + S.fx, "", S.yuan(c.firstRmb)));
+    box.appendChild(line("after", "之后每月", laterDesc() + "。", "", ""));
+    if (state.months > 1)
+      box.appendChild(line("after", "预计用 " + state.months + " 个月", "合计约 " + S.usd(c.usd) + "，按今天的汇率约 " + S.yuan(c.rmb) + "，仅供参考。", "", ""));
+    $("sumLabel").textContent = "首月应付 · " + S.usd(c.first);
+    $("sumTotal").textContent = S.yuan(c.firstRmb);
   }
   $("plans").addEventListener("change", function (e) { state.plan = e.target.value; refresh(); stale(); });
   $("terms").addEventListener("change", function (e) { state.months = Number(e.target.value); refresh(); stale(); });
@@ -548,13 +572,15 @@
     var now = new Date(), no = quoteNo(now);
     var c = S.calc(state.plan, state.months), p = S.plan(state.plan);
     var lines = ["【报价单】" + no, "客户微信号：" + name, "————————"];
-    items().forEach(function (it) { lines.push(it[0] + "：" + S.usd(it[2]), "  " + it[1]); });
+    items().forEach(function (it) { lines.push(it[0] + "：" + it[1]); });
     if (!p.list) lines.push("AI 订阅：" + p.name);
     lines.push(
       "————————",
-      "美元小计：" + S.usd(c.usd),
-      "合计：" + S.yuan(c.rmb) + "（汇率 " + S.fx + "，预付 " + state.months + " 个月）"
+      "首月应付：" + S.yuan(c.firstRmb) + "（" + S.usd(c.first) + " × 汇率 " + S.fx + "）",
+      "之后按月付款：" + laterDesc()
     );
+    if (state.months > 1) lines.push("预计用 " + state.months + " 个月：合计约 " + S.usd(c.usd) + "（按今天汇率约 " + S.yuan(c.rmb) + "，仅供参考）");
+    lines.push("须知：按月付款，每月按当月汇率折算。AI 账号如被平台封停，损失由客户承担，重新开通需再付当月订阅费和账号使用费。" + S.remote.name + " 由客户自己购买。");
     if (note) lines.push("备注：" + note);
     lines.push("生成日期：" + ymd(now, "-") + "，" + S.validDays + " 天内有效");
     lines.push("订单码：" + S.encode({ no: no, plan: state.plan, m: state.months, name: name, note: note, d: ymd(now, "-"), fx: S.fx }));
@@ -570,7 +596,7 @@
       if (i === 0) cls = "q-h";
       else if (row.indexOf("————") === 0) cls = "q-sep";
       else if (row.indexOf("  ") === 0) cls = "q-sub";
-      else if (row.indexOf("合计：") === 0) cls = "q-total";
+      else if (row.indexOf("首月应付：") === 0) cls = "q-total";
       else if (row.indexOf("生成日期：") === 0) cls = "q-meta";
       else if (row.indexOf("订单码：") === 0) cls = "q-code";
       pre.appendChild(el("span", cls, row + (i < rows.length - 1 ? "\n" : "")));

@@ -25,7 +25,8 @@ window.SHOP = {
   },
 
   deployFee: 15,           // 安装部署费，一次性
-  misc: 5,                 // 每月电费和网络分摊
+  misc: 3,                 // 每月电费和网络分摊
+  parts: 2,                // 每月配件分摊（HDMI 假负载、网线等）
   serviceFee: 20,          // 每人每月服务费（你的利润）
 
   // AI 订阅：list 是官方月费，税按 subTaxRate 自动算。第一项是默认选中的。
@@ -35,7 +36,10 @@ window.SHOP = {
     { id: "pro",  name: "任意 AI $100 月租方案", list: 100, desc: "任选一个 AI 的 $100 档订阅，适合重度使用" },
     { id: "none", name: "不需要提供 AI 账号",   list: 0,   desc: "用你自己已有的 AI 账号，不收订阅费和账号使用费" }
   ],
-  accountFee: 10,          // 由你提供 AI 账号时，每月另收的账号使用费（选“不需要”时不收）
+  accountFee: 10,          // 需要代开 AI 账号时每月另收的账号使用费，付给负责开通和维护账号的人（选“不需要”时不收）
+
+  // 远程桌面软件由客人自己向软件方购买，这里只用来在页面上提醒
+  remote: { name: "ToDesk", rmb: 33 },
 
   terms: [1, 3, 6, 12],    // 可选的预付月数
   defaultTerm: 1,
@@ -65,6 +69,13 @@ window.SHOP = {
     return Math.max(0, this.round2(this.machineCost() - this.rentPaid(months)));
   },
 
+  // 第 m 个月（从 1 开始）要付的美元金额；部署费只在第 1 个月收
+  monthTotal: function (planId, m) {
+    var p = this.plan(planId), has = p && p.list;
+    var fixed = (has ? p.list + p.tax + this.accountFee : 0) + this.misc + this.parts + this.serviceFee;
+    return this.round2(this.rentOf(m) + fixed + (m === 1 ? this.deployFee : 0));
+  },
+
   // 按选择算出各项金额（美元），以及折算后的人民币合计。fx 不传就用当前汇率
   calc: function (planId, months, fx) {
     fx = fx || this.fx;
@@ -75,11 +86,15 @@ window.SHOP = {
       subMonthly: subMonthly,
       acct: p && p.list ? this.accountFee * months : 0,
       misc: this.misc * months,
+      parts: this.parts * months,
       fee: this.serviceFee * months,
       deploy: this.deployFee
     };
     c.sub = this.round2(c.sub);
-    c.usd = this.round2(c.rent + c.sub + c.acct + c.misc + c.fee + c.deploy);
+    c.usd = this.round2(c.rent + c.sub + c.acct + c.misc + c.parts + c.fee + c.deploy);
+    // 费用按月付：first 是首月应付（含一次性部署费），usd 是用满 months 个月的估算合计
+    c.first = this.monthTotal(planId, 1);
+    c.firstRmb = Math.round(c.first * fx);
     c.fx = fx;
     c.rmb = Math.round(c.usd * fx);
     c.buyout = this.buyout(months);
