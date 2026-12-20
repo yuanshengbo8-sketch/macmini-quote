@@ -3,6 +3,7 @@
 window.SHOP = {
   brand: "Mac mini 远程 AI 工作站",
   wechatId: "Boweninla",
+  douyin: "博文不懂码",
 
   // 美元兑人民币汇率。页面打开时会从 fxApi 取当天的实时中间价；取不到就用 fx.json，
   // 再取不到才用下面这个备用数
