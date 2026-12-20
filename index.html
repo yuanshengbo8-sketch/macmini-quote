@@ -33,6 +33,19 @@
   .prices div { font-size: 13px; color: var(--muted); }
   .prices strong { display: block; font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }
   .prices small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .pts { margin: 12px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
+  .pts li { margin-bottom: 4px; }
+  .pts b { color: var(--ink); }
+  .line { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .line:first-child { padding-top: 0; }
+  .line .t { font-weight: 600; font-size: 15px; }
+  .line .d { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .line .a { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .line.sum { border-bottom: 0; padding-bottom: 0; }
+  .line.sum .t, .line.sum .a { font-size: 17px; }
+  .line.sum .a { color: var(--accent); }
+  .line.buy { border-bottom: 0; border-top: 1px dashed var(--line); margin-top: 10px; padding-bottom: 0; }
+  .fine { margin: 12px 0 0 !important; font-size: 13px !important; }
   .opts { display: grid; gap: 10px; }
   .opt { position: relative; display: block; cursor: pointer; }
   .opt input { position: absolute; opacity: 0; inset: 0; }
@@ -92,10 +105,8 @@
       <h3>一人一机，全程独享</h3>
       <p id="spec" style="color:var(--ink);font-weight:600;margin-bottom:4px"></p>
       <p>机器放在美国、使用美国家庭网络，24 小时开机。你通过远程桌面连接使用。</p>
-      <div class="prices">
-        <div>前 <span id="introM"></span> 个月体验价<strong id="introP"></strong></div>
-        <div>之后<strong id="regP"></strong></div>
-      </div>
+      <div class="prices" id="rentPrices"></div>
+      <ul class="pts" id="rentPts"></ul>
     </div>
   </section>
 
@@ -110,7 +121,15 @@
   </section>
 
   <section>
-    <h2><span class="n">4</span>你的信息</h2>
+    <h2><span class="n">4</span>费用明细（成本公开）</h2>
+    <div class="card">
+      <div id="lines"></div>
+      <p class="fine">所有价格先按美元计算，最后按汇率 <span id="fx"></span> 折算成人民币。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>你的信息</h2>
     <div class="card">
       <label class="f">微信昵称（方便我对上你的报价单）
         <input type="text" id="name" maxlength="20" autocomplete="off">
@@ -127,7 +146,7 @@
   </section>
 
   <section id="quote" hidden>
-    <h2><span class="n">5</span>你的报价单</h2>
+    <h2><span class="n">6</span>你的报价单</h2>
     <div class="card">
       <pre id="quoteText"></pre>
       <button class="btn" id="copyBtn" type="button">复制报价单</button>
@@ -155,10 +174,24 @@
   document.title = S.brand + " · 在线报价";
   $("brand").textContent = S.brand;
   $("spec").textContent = S.rental.spec;
-  $("introM").textContent = S.rental.introMonths;
-  $("introP").innerHTML = S.yuan(S.rental.intro) + "<small>/月</small>";
-  $("regP").innerHTML = S.yuan(S.rental.regular) + "<small>/月</small>";
   $("validDays").textContent = S.validDays;
+  $("fx").textContent = S.fx;
+
+  // 租金阶梯：第 1 个月、第 2 个月……之后
+  var R = S.rental, M = S.machine;
+  function priceCell(label, amount, perMonth) {
+    var d = el("div", "", label), s = el("strong", "", amount ? S.usd(amount) : "免费");
+    if (amount && perMonth) s.appendChild(el("small", "", "/月"));
+    d.appendChild(s);
+    return d;
+  }
+  R.schedule.forEach(function (amt, i) { $("rentPrices").appendChild(priceCell("第 " + (i + 1) + " 个月", amt, false)); });
+  $("rentPrices").appendChild(priceCell("第 " + (R.schedule.length + 1) + " 个月起", R.regular, true));
+
+  function point(html) { var li = el("li"); li.innerHTML = html; $("rentPts").appendChild(li); }
+  point("安装部署费 <b>" + S.usd(S.deployFee) + "</b>，一次性收取。");
+  point("机器随时可以买走：买断价 = 机器含税价 <b>" + S.usd(S.machineCost()) + "</b> − 你已付的租金。");
+  point("租满 " + R.buyoutMonths + " 个月，补 <b>" + S.usd(S.buyout(R.buyoutMonths)) + "</b> 残值就可以把机器买走。");
   $("wxId").textContent = S.wechatId;
 
   function option(group, value, checked, inner) {
@@ -183,10 +216,10 @@
     var frag = document.createDocumentFragment();
     var left = el("div");
     left.appendChild(el("div", "t", p.name));
-    left.appendChild(el("div", "d", p.desc));
+    left.appendChild(el("div", "d", p.desc + (p.list ? " · 官方价 " + S.usd(p.list) + " + 税约 " + S.usd(p.tax) : "")));
     var right = el("div", "p");
-    if (p.price) { right.textContent = S.yuan(p.price); right.appendChild(el("small", "", "/月")); }
-    else right.textContent = "¥0";
+    if (p.list) { right.textContent = S.usd(p.list + p.tax); right.appendChild(el("small", "", "/月")); }
+    else right.textContent = "$0";
     frag.appendChild(left); frag.appendChild(right);
     $("plans").appendChild(option("plan", p.id, p.id === state.plan, frag));
   });
@@ -194,10 +227,44 @@
     $("terms").appendChild(option("term", m, m === state.months, document.createTextNode(m + " 个月")));
   });
 
+  // 租金说明，例如“第 1 个月免费，第 2 个月 $25，之后 $50/月”
+  function rentDesc(months) {
+    var parts = [];
+    for (var m = 1; m <= Math.min(months, R.schedule.length); m++)
+      parts.push("第 " + m + " 个月" + (R.schedule[m - 1] ? " " + S.usd(R.schedule[m - 1]) : "免费"));
+    if (months > R.schedule.length) parts.push("之后 " + S.usd(R.regular) + "/月");
+    return parts.join("，");
+  }
+  var machineDesc = "机器在 " + M.source + " 购入：标价 " + S.usd(M.price) + " + 销售税 " + S.usd(S.machineTax()) + " = " + S.usd(S.machineCost());
+
+  // 当前选择对应的收费项：[名称, 说明, 美元金额]
+  function items() {
+    var n = state.months, c = S.calc(state.plan, n), p = S.plan(state.plan), x = " × " + n + " 个月";
+    var list = [[R.name + x, rentDesc(n), c.rent, machineDesc]];
+    if (p.list) list.push([p.name + x, "官方价 " + S.usd(p.list) + " + 税约 " + S.usd(p.tax) + "，每月 " + S.usd(c.subMonthly), c.sub, "按官方价代付，不加价"]);
+    list.push(["电费和网络" + x, "每月 " + S.usd(S.misc), c.misc, "机器 24 小时开机的电费和网络分摊"]);
+    list.push(["服务费" + x, "每月 " + S.usd(S.serviceFee), c.fee, "日常维护和售后，这是我的收入"]);
+    list.push(["安装部署费", "一次性", c.deploy, "装机、系统设置和远程调试"]);
+    return list;
+  }
+
+  function line(cls, title, desc, amount) {
+    var d = el("div", "line" + (cls ? " " + cls : "")), l = el("div");
+    l.appendChild(el("div", "t", title));
+    if (desc) l.appendChild(el("div", "d", desc));
+    d.appendChild(l); d.appendChild(el("div", "a", amount));
+    return d;
+  }
+
   function refresh() {
-    var c = S.calc(state.plan, state.months);
-    $("sumLabel").textContent = "预付 " + state.months + " 个月合计";
-    $("sumTotal").textContent = S.yuan(c.total);
+    var c = S.calc(state.plan, state.months), box = $("lines");
+    box.textContent = "";
+    items().forEach(function (it) { box.appendChild(line("", it[0], it[1] + "。" + it[3] + "。", S.usd(it[2]))); });
+    box.appendChild(line("", "美元小计", "", S.usd(c.usd)));
+    box.appendChild(line("sum", "合计", S.usd(c.usd) + " × 汇率 " + S.fx, S.yuan(c.rmb)));
+    box.appendChild(line("buy", "租满 " + state.months + " 个月时的买断价", "想把机器买走时另付，不含在合计里", S.usd(c.buyout)));
+    $("sumLabel").textContent = "预付 " + state.months + " 个月 · " + S.usd(c.usd);
+    $("sumTotal").textContent = S.yuan(c.rmb);
   }
   $("plans").addEventListener("change", function (e) { state.plan = e.target.value; refresh(); stale(); });
   $("terms").addEventListener("change", function (e) { state.months = Number(e.target.value); refresh(); stale(); });
@@ -219,21 +286,16 @@
   function build() {
     var name = $("name").value.trim(), note = $("note").value.trim();
     var now = new Date(), no = quoteNo(now);
-    var c = S.calc(state.plan, state.months), p = S.plan(state.plan), r = S.rental;
-    var rentLine = c.regM
-      ? "  前 " + c.introM + " 个月 " + S.yuan(r.intro) + "/月，之后 " + S.yuan(r.regular) + "/月"
-      : "  " + S.yuan(r.intro) + "/月（体验价）";
-    var lines = [
-      "【报价单】" + no,
-      "客户：" + name,
+    var c = S.calc(state.plan, state.months), p = S.plan(state.plan);
+    var lines = ["【报价单】" + no, "客户：" + name, "————————"];
+    items().forEach(function (it) { lines.push(it[0] + "：" + S.usd(it[2]), "  " + it[1]); });
+    if (!p.list) lines.push("AI 订阅：" + p.name);
+    lines.push(
       "————————",
-      r.name + " × " + state.months + " 个月",
-      rentLine,
-      "  小计 " + S.yuan(c.rentalTotal)
-    ];
-    if (p.price) lines.push(p.name + " × " + state.months + " 个月", "  " + S.yuan(p.price) + "/月", "  小计 " + S.yuan(c.planTotal));
-    else lines.push("AI 订阅：" + p.name);
-    lines.push("————————", "合计：" + S.yuan(c.total) + "（预付 " + state.months + " 个月）");
+      "美元小计：" + S.usd(c.usd),
+      "合计：" + S.yuan(c.rmb) + "（汇率 " + S.fx + "，预付 " + state.months + " 个月）",
+      "租满 " + state.months + " 个月时的买断价：" + S.usd(c.buyout) + "（不含在合计里）"
+    );
     if (note) lines.push("备注：" + note);
     lines.push("生成日期：" + ymd(now, "-") + "，" + S.validDays + " 天内有效");
     lines.push("订单码：" + S.encode({ no: no, plan: state.plan, m: state.months, name: name, note: note, d: ymd(now, "-") }));
