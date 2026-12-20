@@ -33,6 +33,8 @@
   .prices div { font-size: 13px; color: var(--muted); }
   .prices strong { display: block; font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }
   .prices small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .card p.net { margin-top: 10px; padding: 10px 12px; background: var(--accent-soft); border-radius: 10px; color: var(--ink); }
+  .card p.net b { color: var(--accent); }
   .pts { margin: 12px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
   .pts li { margin-bottom: 4px; }
   .pts b { color: var(--ink); }
@@ -104,7 +106,8 @@
     <div class="card">
       <h3>一人一机，全程独享</h3>
       <p id="spec" style="color:var(--ink);font-weight:600;margin-bottom:4px"></p>
-      <p>机器放在美国、使用美国家庭网络，24 小时开机。你通过远程桌面连接使用。</p>
+      <p>机器放在美国，24 小时开机。你通过远程桌面连接使用。</p>
+      <p class="net"><b>美国公寓住宅网络</b>：真实住宅 IP，不是机房 IP，不走 VPN 和代理，不用担心因为网络环境被封号。</p>
       <div class="prices" id="rentPrices"></div>
       <ul class="pts" id="rentPts"></ul>
     </div>
