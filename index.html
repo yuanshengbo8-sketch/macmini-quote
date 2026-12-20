@@ -153,6 +153,15 @@
   .row.sum .t { font-size: 16px; }
   .row.sum .d { color: var(--accent-d); font-variant-numeric: tabular-nums; }
   .row.sum .a { font-size: 30px; line-height: 1.1; font-weight: 700; color: var(--accent-d); letter-spacing: -.01em; }
+  .cmp-card { overflow: hidden; }
+  .cmp { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; line-height: 1.5; }
+  .cmp th, .cmp td { padding: 11px 10px; text-align: left; vertical-align: top; border-top: 1px solid #e8ebef; word-break: break-word; }
+  .cmp thead th { border-top: 0; font-size: 13px; font-weight: 700; color: var(--ink); padding-top: 14px; padding-bottom: 12px; }
+  .cmp th:first-child, .cmp td:first-child { width: 84px; padding-left: 16px; padding-right: 4px; white-space: nowrap; color: var(--muted); font-weight: 400; }
+  .cmp td:nth-child(2), .cmp thead th:nth-child(2) { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+  .cmp thead th:nth-child(2) { color: var(--accent-d); }
+  .cmp td:nth-child(3) { color: var(--ink2); padding-right: 14px; }
+  .notes a { color: inherit; }
   .fine { margin-top: 14px; font-size: 13px; line-height: 1.6; color: var(--muted); }
 
   /* ---------- 表单 ---------- */
@@ -324,6 +333,20 @@
       </ul>
     </section>
 
+    <section id="compare">
+      <div class="sec-h"><h2>和同类服务对比</h2></div>
+      <div class="card cmp-card">
+        <table class="cmp">
+          <thead><tr><th></th><th>我们</th><th id="cmpName"></th></tr></thead>
+          <tbody id="cmpRows"></tbody>
+        </table>
+      </div>
+      <ul class="notes">
+        <li class="dot">按只租机器、不含 AI 订阅来比，对方的月费同样不含 AI 订阅。我们的人民币金额按今天的汇率折算。</li>
+        <li class="dot">对方信息来自 <a id="cmpLink" target="_blank" rel="noopener"></a> 的公开页面，查询于 <span id="cmpDate"></span>，可能已有变化，请以对方官网为准。</li>
+      </ul>
+    </section>
+
     <section id="info">
       <div class="sec-h"><h2>你的信息</h2></div>
       <div class="card pad">
@@ -370,7 +393,7 @@
 </div>
 
 <!-- 改了 config.js 就把 v 后面的数字加 1，客人的浏览器才会马上拿到新价格 -->
-<script src="config.js?v=11"></script>
+<script src="config.js?v=13"></script>
 <script>
 (function () {
   var S = window.SHOP, $ = function (id) { return document.getElementById(id); };
@@ -479,6 +502,38 @@
     return parts.join("，");
   }
 
+  // 对比表。按“只租机器”算我们的价格：不含 AI 订阅和账号使用费，和对方的月费口径一致
+  function renderCompare() {
+    var C = S.compare, n = R.schedule.length, noAi = function (m) { return S.monthTotal("", m); };
+    var rmb = function (usd) { return S.yuan(Math.round(usd * S.fx)); };
+    var year = 0, later = [];
+    for (var m = 1; m <= 12; m++) year += noAi(m);
+    for (m = 2; m <= n; m++) later.push("第 " + m + " 个月 " + rmb(noAi(m)));
+    later.push("第 " + (n + 1) + " 个月起 " + rmb(noAi(n + 1)));
+    var p0 = S.plans[0];
+    var auto = {
+      "@spec": S.rental.spec.replace("Apple ", "Mac mini ").replace(" 芯片", "").replace(" 内存", "").replace(" 固态硬盘", ""),
+      "@first": rmb(noAi(1)) + "（含一次性部署费）",
+      "@later": later.join("，"),
+      "@remote": S.remote.name + " 自己购买，约 " + S.yuan(S.remote.rmb) + "/月",
+      "@year": "约 " + S.yuan(Math.round(year * S.fx) + S.remote.rmb * 12) + "（含 " + S.remote.name + "）",
+      "@account": "可代开：订阅官方价 + 税，另加每月 " + S.usd(S.accountFee),
+      "@theirMonthly": S.yuan(C.monthly),
+      "@theirLater": S.yuan(C.monthly) + "；年付折合 " + S.yuan(C.yearlyMonthly),
+      "@theirYear": S.yuan(C.monthly * 12) + "；年付约 " + S.yuan(Math.round(C.yearlyMonthly * 12))
+    };
+    var box = $("cmpRows");
+    box.textContent = "";
+    C.rows.forEach(function (r) {
+      var tr = el("tr");
+      r.forEach(function (cell) { tr.appendChild(el("td", "", auto[cell] || cell)); });
+      box.appendChild(tr);
+    });
+    $("cmpName").textContent = C.name;
+    $("cmpLink").textContent = C.name; $("cmpLink").href = C.url;
+    $("cmpDate").textContent = C.date;
+  }
+
   // 明细的一行：名称 + 怎么算的（desc）+ 为什么收（why），右边是金额
   function line(cls, title, desc, why, amount) {
     var d = el("div", "row" + (cls ? " " + cls : "")), l = el("div", "l");
@@ -502,6 +557,7 @@
     box.appendChild(line("after", "之后每月", laterDesc() + "。", "", ""));
     if (state.months > 1)
       box.appendChild(line("after", "预计用 " + state.months + " 个月", "合计约 " + S.usd(c.usd) + "，按今天的汇率约 " + S.yuan(c.rmb) + "，仅供参考。", "", ""));
+    renderCompare();
     $("sumLabel").textContent = "首月应付 · " + S.usd(c.first);
     $("sumTotal").textContent = S.yuan(c.firstRmb);
   }
