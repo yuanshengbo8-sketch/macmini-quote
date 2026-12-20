@@ -216,7 +216,7 @@
     var frag = document.createDocumentFragment();
     var left = el("div");
     left.appendChild(el("div", "t", p.name));
-    left.appendChild(el("div", "d", p.desc + (p.list ? " · 官方价 " + S.usd(p.list) + " + 税约 " + S.usd(p.tax) : "")));
+    left.appendChild(el("div", "d", p.desc + (p.tax ? " · 官方价 " + S.usd(p.list) + " + 税约 " + S.usd(p.tax) : "")));
     var right = el("div", "p");
     if (p.list) { right.textContent = S.usd(p.list + p.tax); right.appendChild(el("small", "", "/月")); }
     else right.textContent = "$0";
@@ -241,9 +241,9 @@
   function items() {
     var n = state.months, c = S.calc(state.plan, n), p = S.plan(state.plan), x = " × " + n + " 个月";
     var list = [[R.name + x, rentDesc(n), c.rent, machineDesc]];
-    if (p.list) list.push([p.name + x, "官方价 " + S.usd(p.list) + " + 税约 " + S.usd(p.tax) + "，每月 " + S.usd(c.subMonthly), c.sub, "按官方价代付，不加价"]);
+    if (p.list) list.push([p.name + x, (p.tax ? "官方价 " + S.usd(p.list) + " + 税约 " + S.usd(p.tax) + "，" : "") + "每月 " + S.usd(c.subMonthly), c.sub, "按官方价代付，不加价"]);
     list.push(["电费和网络" + x, "每月 " + S.usd(S.misc), c.misc, "机器 24 小时开机的电费和网络分摊"]);
-    list.push(["服务费" + x, "每月 " + S.usd(S.serviceFee), c.fee, "日常维护和售后，这是我的收入"]);
+    list.push(["服务费" + x, "每月 " + S.usd(S.serviceFee), c.fee, "日常维护和售后，这是我的利润"]);
     list.push(["安装部署费", "一次性", c.deploy, "装机、系统设置和远程调试"]);
     return list;
   }

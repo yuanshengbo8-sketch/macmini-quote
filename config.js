@@ -20,17 +20,16 @@ window.SHOP = {
 
   deployFee: 15,           // 安装部署费，一次性
   misc: 5,                 // 每月电费和网络分摊
-  serviceFee: 14,          // 每月服务费（你的收入，约 ¥100）
+  serviceFee: 20,          // 每人每月服务费（你的利润）
 
-  // AI 订阅：list 是官方月费，tax 是每月税费估算。要加新的订阅就在这里加一行。
+  // AI 订阅：list 是月费，tax 是另收的每月税费（现在不收）。第一项是默认选中的。
   plans: [
-    { id: "plus", name: "ChatGPT Plus", list: 20,  tax: 2, desc: "适合日常使用" },
-    { id: "pro",  name: "ChatGPT Pro",  list: 100, tax: 8, desc: "用量更高，适合重度使用" },
-    { id: "none", name: "暂不需要",      list: 0,   tax: 0, desc: "只租机器，登录自己已有的账号" }
+    { id: "plus", name: "ChatGPT $20 月租方案",  list: 20,  tax: 0, desc: "适合日常使用" },
+    { id: "pro",  name: "ChatGPT $100 月租方案", list: 100, tax: 0, desc: "用量更高，适合重度使用" }
   ],
 
   terms: [1, 3, 6, 12],    // 可选的预付月数
-  defaultTerm: 3,
+  defaultTerm: 1,
   validDays: 7,            // 报价单有效天数
 
   plan: function (id) {
