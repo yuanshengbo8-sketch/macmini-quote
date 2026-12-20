@@ -4,7 +4,11 @@ window.SHOP = {
   brand: "Mac mini 远程 AI 工作站",
   wechatId: "Boweninla",
 
-  fx: 7.1,                 // 美元兑人民币汇率
+  // 美元兑人民币汇率。页面打开时会从 fxApi 取当天的实时中间价；取不到就用 fx.json，
+  // 再取不到才用下面这个备用数
+  fx: 6.71,
+  fxDate: "",
+  fxApi: "https://open.er-api.com/v6/latest/USD",
 
   // 机器成本（会展示给客人）
   machine: {
@@ -25,10 +29,11 @@ window.SHOP = {
   misc: 5,                 // 每月电费和网络分摊
   serviceFee: 20,          // 每人每月服务费（你的利润）
 
-  // AI 订阅：list 是月费，tax 是另收的每月税费（现在不收）。第一项是默认选中的。
+  // AI 订阅：list 是官方月费，税按 subTaxRate 自动算。第一项是默认选中的。
+  subTaxRate: 0.092,       // 订阅的销售税率，按你实际账单改
   plans: [
-    { id: "plus", name: "任意 AI $20 月租方案",  list: 20,  tax: 0, desc: "任选一个 AI 的 $20 档订阅，适合日常使用" },
-    { id: "pro",  name: "任意 AI $100 月租方案", list: 100, tax: 0, desc: "任选一个 AI 的 $100 档订阅，适合重度使用" }
+    { id: "plus", name: "任意 AI $20 月租方案",  list: 20,  desc: "任选一个 AI 的 $20 档订阅，适合日常使用" },
+    { id: "pro",  name: "任意 AI $100 月租方案", list: 100, desc: "任选一个 AI 的 $100 档订阅，适合重度使用" }
   ],
 
   terms: [1, 3, 6, 12],    // 可选的预付月数
@@ -59,8 +64,9 @@ window.SHOP = {
     return Math.max(0, this.round2(this.machineCost() - this.rentPaid(months)));
   },
 
-  // 按选择算出各项金额（美元），以及折算后的人民币合计
-  calc: function (planId, months) {
+  // 按选择算出各项金额（美元），以及折算后的人民币合计。fx 不传就用当前汇率
+  calc: function (planId, months, fx) {
+    fx = fx || this.fx;
     var p = this.plan(planId), subMonthly = p ? p.list + p.tax : 0;
     var c = {
       rent: this.rentPaid(months),
@@ -70,8 +76,10 @@ window.SHOP = {
       fee: this.serviceFee * months,
       deploy: this.deployFee
     };
+    c.sub = this.round2(c.sub);
     c.usd = this.round2(c.rent + c.sub + c.misc + c.fee + c.deploy);
-    c.rmb = Math.round(c.usd * this.fx);
+    c.fx = fx;
+    c.rmb = Math.round(c.usd * fx);
     c.buyout = this.buyout(months);
     return c;
   },
@@ -95,3 +103,6 @@ window.SHOP = {
     return JSON.parse(new TextDecoder().decode(bytes));
   }
 };
+
+// 每档订阅的税 = 官方月费 × 税率
+window.SHOP.plans.forEach(function (p) { p.tax = window.SHOP.round2(p.list * window.SHOP.subTaxRate); });

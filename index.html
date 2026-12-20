@@ -3,163 +3,372 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0c1512">
 <title>Mac mini 远程 AI 工作站 · 在线报价</title>
 <style>
   :root {
-    --bg: #f6f4ef; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6a65;
-    --line: #e3dfd6; --accent: #0f6b4f; --accent-soft: #e6f2ec; --warn: #a2470a;
+    color-scheme: light;
+    --bg: #f2f4f6; --card: #ffffff; --ink: #12161a; --ink2: #414a55; --muted: #69727e;
+    --line: #e7eaee; --field: #d3d8de;
+    --accent: #0a7a52; --accent-d: #075e3f; --accent-soft: #e9f6f0; --accent-line: #bfe3d2;
+    --warn: #c2410c;
+    --shadow: 0 1px 2px rgba(16,24,32,.04), 0 8px 24px rgba(16,24,32,.06);
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: 100px;
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
   }
   .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
-  header { padding: 36px 0 8px; }
-  h1 { font-size: 26px; line-height: 1.3; margin: 0 0 8px; letter-spacing: .01em; }
-  header p { margin: 0; color: var(--muted); }
-  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 20px 0 8px; padding: 0; list-style: none; }
-  .how li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px; font-size: 13px; line-height: 1.45; color: var(--muted); }
-  .how b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 2px; }
-  section { margin-top: 28px; }
-  h2 { font-size: 17px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
-  h2 .n { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; display: inline-grid; place-items: center; flex: none; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-  .card h3 { margin: 0 0 4px; font-size: 16px; }
-  .card p { margin: 0; color: var(--muted); font-size: 14px; }
-  .prices { display: flex; gap: 20px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
-  .prices div { font-size: 13px; color: var(--muted); }
-  .prices strong { display: block; font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .prices small { font-size: 13px; font-weight: 400; color: var(--muted); }
-  .card p.net { margin-top: 10px; padding: 10px 12px; background: var(--accent-soft); border-radius: 10px; color: var(--ink); }
-  .card p.net b { color: var(--accent); }
-  .pts { margin: 12px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
-  .pts li { margin-bottom: 4px; }
-  .pts b { color: var(--ink); }
-  .pts a { color: var(--accent); font-weight: 600; }
-  .line { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
-  .line:first-child { padding-top: 0; }
-  .line .t { font-weight: 600; font-size: 15px; }
-  .line .d { font-size: 13px; color: var(--muted); line-height: 1.5; }
-  .line .a { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .line.sum { border-bottom: 0; padding-bottom: 0; }
-  .line.sum .t, .line.sum .a { font-size: 17px; }
-  .line.sum .a { color: var(--accent); }
-  .line.buy { border-bottom: 0; border-top: 1px dashed var(--line); margin-top: 10px; padding-bottom: 0; }
-  .fine { margin: 12px 0 0 !important; font-size: 13px !important; }
-  .opts { display: grid; gap: 10px; }
+  h1, h2, h3, p, ul, ol { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ---------- 顶部 ---------- */
+  .hero {
+    color: #fff; background: #0c1512;
+    background: linear-gradient(165deg, #0c1512 0%, #10201a 55%, #164032 100%);
+    padding: 30px 0 64px;
+  }
+  .eyebrow {
+    display: inline-block; font-size: 12px; line-height: 1; letter-spacing: .08em; font-weight: 600;
+    color: #8fe3bd; border: 1px solid rgba(143,227,189,.35); border-radius: 999px; padding: 6px 10px; margin-bottom: 14px;
+  }
+  h1 { font-size: 27px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+  .lead { margin-top: 10px; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,.76); }
+  .trust { margin-top: 14px; font-size: 13px; color: rgba(255,255,255,.9); }
+  .trust li { display: inline-block; margin-right: 14px; padding-left: 19px; white-space: nowrap;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%233ddc97' fill-opacity='.22'/%3E%3Cpath d='M4.6 8.3l2.2 2.2 4.6-4.9' fill='none' stroke='%236ff0b6' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 50%;
+    background-size: 14px 14px; }
+  .trust li:last-child { margin-right: 0; }
+  .hero-art { position: relative; margin: 18px auto 0; width: 250px; max-width: 100%; text-align: center; }
+  .hero-art svg { display: block; width: 100%; height: auto; }
+  .pill {
+    display: inline-block; margin-top: -4px; font-size: 12px; line-height: 1; color: rgba(255,255,255,.86);
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 7px 12px;
+  }
+  .pill i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #3ddc97; margin-right: 7px; vertical-align: 1px; }
+
+  /* ---------- 三步流程 ---------- */
+  .card { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
+  .steps { display: flex; position: relative; margin-top: -40px; padding: 16px 6px 15px; }
+  .steps li { position: relative; flex: 1; min-width: 0; text-align: center; padding: 0 5px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+  .steps li + li:before { content: ""; position: absolute; top: 13px; height: 2px; background: var(--line); left: calc(-50% + 21px); right: calc(50% + 21px); }
+  .steps .n { display: block; width: 28px; height: 28px; margin: 0 auto 8px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-d); font-size: 14px; font-weight: 700; line-height: 28px; }
+  .steps b { display: block; color: var(--ink); font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+
+  /* ---------- 分区 ---------- */
+  section { margin-top: 30px; }
+  .sec-h { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 12px; }
+  h2 { font-size: 19px; line-height: 1.3; font-weight: 700; }
+  .hint { font-size: 13px; color: var(--muted); white-space: nowrap; margin-left: 12px; }
+  .tag { font-size: 12px; line-height: 1; font-weight: 600; color: var(--accent-d); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 999px; padding: 5px 9px; white-space: nowrap; margin-left: 12px; }
+  .pad { padding: 18px 16px; }
+
+  /* ---------- 租赁卡片 ---------- */
+  .product h3 { font-size: 18px; line-height: 1.35; font-weight: 700; }
+  .chips { margin: 10px 0 0 -6px; font-size: 0; }
+  .chips span { display: inline-block; margin: 0 0 6px 6px; font-size: 12px; line-height: 1; font-weight: 600; color: var(--ink2); background: #f1f3f6; border-radius: 8px; padding: 7px 8px; white-space: nowrap; }
+  .product .desc { margin-top: 6px; color: var(--ink2); }
+  .net { margin-top: 14px; padding: 12px 14px 12px 42px; background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 14px; color: var(--ink); font-size: 14px; line-height: 1.6;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.8l7.4 2.7v5.7c0 4.6-3 8.6-7.4 10-4.4-1.400-7.400-5.400-7.400-10V5.500z' fill='%230a7a52'/%3E%3Cpath d='M8.300 12.100l2.600 2.600 4.900-5.200' fill='none' stroke='%23fff' stroke-width='1.900' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: 13px 13px; background-size: 20px 20px; }
+  .net b { color: var(--accent-d); }
+  .sub-h { margin: 20px 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .04em; }
+  .ladder { display: flex; background: #f6f7f9; border-radius: 14px; padding: 12px 0 13px; }
+  .ladder div { flex: 1; min-width: 0; text-align: center; font-size: 12px; line-height: 1.4; color: var(--muted); border-left: 1px solid var(--line); padding: 0 4px; }
+  .ladder div:first-child { border-left: 0; }
+  .ladder strong { display: block; margin-top: 3px; font-size: 22px; line-height: 1.2; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ladder strong.free { color: var(--accent); }
+  .ladder small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .pts { margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--ink2); }
+  .pts li { position: relative; padding: 11px 0 11px 26px; border-top: 1px solid var(--line); }
+  .pts li:first-child { border-top: 0; }
+  .pts li:last-child { padding-bottom: 0; }
+  .pts li:before { content: ""; position: absolute; left: 0; top: 14px; width: 16px; height: 16px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23e9f6f0'/%3E%3Cpath d='M4.600 8.300l2.200 2.200 4.600-4.900' fill='none' stroke='%230a7a52' stroke-width='1.700' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat; background-size: 16px 16px; }
+  .pts b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pts a { display: table; margin-top: 4px; color: var(--accent-d); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--accent-line); padding-right: 16px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.500 8.500l5-5M4.500 3.500h4v4' fill='none' stroke='%23075e3f' stroke-width='1.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 100% 50%; background-size: 12px 12px; }
+
+  /* ---------- 选项 ---------- */
   .opt { position: relative; display: block; cursor: pointer; }
-  .opt input { position: absolute; opacity: 0; inset: 0; }
-  .opt .box { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; transition: border-color .15s, background .15s; }
-  .opt .t { font-weight: 600; }
-  .opt .d { font-size: 13px; color: var(--muted); }
-  .opt .p { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
-  .opt .p small { font-weight: 400; color: var(--muted); }
-  .opt input:checked + .box { border-color: var(--accent); background: var(--accent-soft); }
-  .opt input:focus-visible + .box { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .terms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .terms .box { justify-content: center; padding: 12px 4px; font-weight: 600; }
-  label.f { display: block; font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .opt input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .opt .box { background: var(--card); border: 2px solid transparent; border-radius: 16px; box-shadow: var(--shadow); transition: border-color .15s, background-color .15s, color .15s; }
+  .opt input:checked + .box { border-color: var(--accent); }
+  .opt input:focus + .box { box-shadow: var(--shadow), 0 0 0 4px rgba(10,122,82,.22); }
+  .opt input:focus:not(:focus-visible) + .box { box-shadow: var(--shadow); }
+
+  .plan + .plan { margin-top: 10px; }
+  .plan .box { display: flex; align-items: flex-start; padding: 16px 14px; }
+  .plan .radio { flex: none; width: 22px; height: 22px; margin: 1px 12px 0 0; border-radius: 50%; border: 2px solid #c5cbd3; background: #fff; position: relative; transition: border-color .15s, background-color .15s; }
+  .plan .radio:after { content: ""; position: absolute; left: 5px; top: 2px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0; }
+  .plan input:checked + .box { background: #f7fcf9; }
+  .plan input:checked + .box .radio { border-color: var(--accent); background: var(--accent); }
+  .plan input:checked + .box .radio:after { opacity: 1; }
+  .plan .body { flex: 1; min-width: 0; }
+  .plan .t { font-size: 16px; line-height: 1.4; font-weight: 600; }
+  .plan .d { margin-top: 2px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .plan .p { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .plan .p strong { display: inline-block; margin-right: 10px; font-size: 22px; line-height: 1.2; font-weight: 700; color: var(--ink); white-space: nowrap; vertical-align: baseline; }
+  .plan .p small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .plan .p span { display: inline-block; white-space: nowrap; }
+  .plan input:checked + .box .p strong { color: var(--accent-d); }
+
+  .terms { display: flex; margin-left: -8px; }
+  .term { flex: 1; min-width: 0; margin-left: 8px; }
+  .term .box { text-align: center; padding: 11px 2px 10px; font-size: 13px; line-height: 1.3; color: var(--muted); }
+  .term .box b { display: block; font-size: 22px; line-height: 1.15; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .term input:checked + .box { background: var(--accent); color: rgba(255,255,255,.86); }
+  .term input:checked + .box b { color: #fff; }
+
+  /* ---------- 费用明细 ---------- */
+  .row { display: flex; align-items: flex-start; justify-content: space-between; padding: 13px 0; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; padding-top: 0; }
+  .row .l { flex: 1; min-width: 0; }
+  .row .t { font-size: 15px; line-height: 1.45; font-weight: 600; }
+  .row .t .x { display: inline-block; white-space: nowrap; font-weight: 400; color: var(--ink2); }
+  .row .d { margin-top: 2px; font-size: 13px; line-height: 1.55; color: var(--ink2); }
+  .row .w { font-size: 13px; line-height: 1.55; color: var(--muted); }
+  .row .a { flex: none; margin-left: 14px; font-size: 16px; line-height: 1.4; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .row.subtotal { align-items: center; }
+  .row.subtotal .t { font-weight: 400; color: var(--ink2); }
+  .row.sum { align-items: center; border-top: 0; margin-top: 2px; padding: 14px 16px; background: var(--accent-soft); border-radius: 14px; }
+  .row.sum .t { font-size: 16px; }
+  .row.sum .d { color: var(--accent-d); font-variant-numeric: tabular-nums; }
+  .row.sum .a { font-size: 30px; line-height: 1.1; font-weight: 700; color: var(--accent-d); letter-spacing: -.01em; }
+  .row.buy { display: block; position: relative; border-top: 0; margin-top: 10px; padding: 12px 16px; background: #f6f7f9; border-radius: 14px; }
+  .row.buy .t { font-size: 14px; font-weight: 600; color: var(--ink2); padding-right: 92px; }
+  .row.buy .w { margin-top: 1px; }
+  .row.buy .a { position: absolute; top: 11px; right: 16px; margin: 0; font-size: 15px; color: var(--ink2); }
+  .fine { margin-top: 14px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+  /* ---------- 表单 ---------- */
+  label.f { display: block; font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 16px; }
   label.f:last-child { margin-bottom: 0; }
+  label.f em { font-style: normal; font-weight: 400; color: var(--muted); }
   input[type=text], textarea {
-    display: block; width: 100%; margin-top: 4px; padding: 11px 12px; font: inherit; color: var(--ink);
-    background: #fff; border: 1.5px solid var(--line); border-radius: 10px;
+    display: block; width: 100%; margin: 7px 0 0; padding: 12px 14px; font: inherit; font-size: 16px; line-height: 1.5; font-weight: 400; color: var(--ink);
+    background: #fafbfc; border: 1.5px solid var(--field); border-radius: 12px; -webkit-appearance: none; appearance: none; resize: none;
+    transition: border-color .15s, box-shadow .15s, background-color .15s;
   }
-  input[type=text]:focus, textarea:focus { outline: none; border-color: var(--accent); }
-  .err { color: var(--warn); font-size: 13px; margin-top: 4px; display: none; }
-  .notes { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
-  #quote pre {
-    margin: 0 0 12px; padding: 14px; background: #fbfaf7; border: 1px solid var(--line); border-radius: 10px;
-    font: 13px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, "PingFang SC", monospace;
-    white-space: pre-wrap; word-break: break-all; user-select: all; -webkit-user-select: all;
+  input[type=text] { height: 50px; }
+  input[type=text]::-webkit-input-placeholder, textarea::-webkit-input-placeholder { color: #a3aab3; }
+  input[type=text]::placeholder, textarea::placeholder { color: #a3aab3; }
+  input[type=text]:focus, textarea:focus { outline: none; background: #fff; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(10,122,82,.14); }
+  input[type=text].bad { border-color: var(--warn); background: #fff8f4; }
+  input[type=text].bad:focus { box-shadow: 0 0 0 4px rgba(194,65,12,.14); }
+  .err { display: none; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--warn); }
+  .notes { margin: 12px 4px 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+  .notes li { position: relative; padding-left: 22px; margin-top: 4px; }
+  .notes li:before { content: ""; position: absolute; left: 0; top: 3px; width: 15px; height: 15px; background-repeat: no-repeat; background-size: 15px 15px; }
+  .notes .lock:before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2369727e' stroke-width='1.400' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='10' height='7' rx='1.800'/%3E%3Cpath d='M5.300 7V5.200a2.700 2.700 0 015.400 0V7'/%3E%3C/svg%3E"); }
+  .notes .clock:before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2369727e' stroke-width='1.400' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M8 4.800V8l2.200 1.400'/%3E%3C/svg%3E"); }
+
+  /* ---------- 报价单 ---------- */
+  #quote { scroll-margin-top: 16px; }
+  .ticket { overflow: hidden; }
+  .ticket-top { display: flex; align-items: center; padding: 14px 16px; background: var(--accent-soft); border-bottom: 1px solid var(--accent-line); font-size: 14px; line-height: 1.45; color: var(--accent-d); }
+  .ticket-top svg { flex: none; width: 22px; height: 22px; margin-right: 10px; }
+  .ticket-top b { display: block; font-size: 15px; color: var(--ink); }
+  #quoteText {
+    margin: 0 0 14px; padding: 14px 14px 12px; background: #f6f7f9; border: 1px solid var(--line); border-radius: 12px;
+    font: inherit; font-size: 13.5px; line-height: 1.75; color: var(--ink); font-variant-numeric: tabular-nums;
+    white-space: pre-wrap; word-wrap: break-word; overflow-wrap: break-word; user-select: all; -webkit-user-select: all;
   }
-  .btn { display: block; width: 100%; padding: 13px 16px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-  .btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
-  .btn:active { transform: translateY(1px); }
-  .wx { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 14px; }
-  .wx b { font-size: 16px; }
-  .wx .btn { width: auto; padding: 8px 14px; font-size: 14px; }
-  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); backdrop-filter: blur(8px); }
-  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .bar .sum { line-height: 1.3; }
-  .bar .sum span { font-size: 12px; color: var(--muted); display: block; }
-  .bar .sum strong { font-size: 22px; font-variant-numeric: tabular-nums; }
-  .bar .btn { width: auto; padding: 12px 22px; }
-  @media (max-width: 380px) { .how { grid-template-columns: 1fr; } }
+  #quoteText .q-h { font-weight: 700; font-size: 14.5px; }
+  #quoteText .q-sub, #quoteText .q-meta { color: var(--muted); }
+  #quoteText .q-sep { color: #c3c9d1; }
+  #quoteText .q-total { font-weight: 700; color: var(--accent-d); }
+  #quoteText .q-code { color: #8c949e; font-size: 11.5px; line-height: 1.6; word-break: break-all; }
+  .btn {
+    display: block; width: 100%; min-height: 50px; padding: 12px 18px; border: 0; border-radius: 14px; background: var(--accent); color: #fff;
+    font: inherit; font-size: 16px; line-height: 1.4; font-weight: 600; cursor: pointer; -webkit-appearance: none; appearance: none;
+    box-shadow: 0 6px 16px rgba(10,122,82,.24); transition: background-color .15s, transform .05s;
+  }
+  .btn:active { background: var(--accent-d); transform: translateY(1px); }
+  .btn:focus { outline: none; box-shadow: 0 0 0 4px rgba(10,122,82,.28); }
+  .btn:focus:not(:focus-visible) { box-shadow: 0 6px 16px rgba(10,122,82,.24); }
+  .btn.ghost { background: #fff; color: var(--accent-d); border: 1.5px solid var(--accent-line); box-shadow: none; }
+  .btn.ghost:active { background: var(--accent-soft); }
+  .wx { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--field); font-size: 13px; line-height: 1.4; color: var(--muted); }
+  .wx b { display: block; font-size: 18px; line-height: 1.35; color: var(--ink); letter-spacing: .01em; word-break: break-all; }
+  .wx .btn { flex: none; width: auto; min-height: 40px; margin-left: 12px; padding: 8px 14px; font-size: 14px; border-radius: 12px; }
+
+  /* ---------- 底部固定栏 ---------- */
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #fff; background: rgba(255,255,255,.94);
+    border-top: 1px solid rgba(16,24,32,.08); box-shadow: 0 -8px 24px rgba(16,24,32,.07);
+    padding: 10px 0; padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+  }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .bar .sum { min-width: 0; line-height: 1.25; }
+  .bar .sum span { display: block; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar .sum strong { display: block; margin-top: 1px; font-size: 25px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .bar .btn { flex: none; width: auto; min-width: 148px; margin-left: 14px; padding: 12px 22px; }
+
+  /* ---------- 窄屏微调 ---------- */
+  @media (max-width: 359px) {
+    h1 { font-size: 24px; }
+    .trust li { margin-right: 10px; }
+    .ladder strong, .term .box b { font-size: 20px; }
+    .plan .p strong { font-size: 20px; }
+    .bar .btn { min-width: 124px; padding: 12px 14px; }
+    .row.sum .a { font-size: 26px; }
+  }
+
+  /* ---------- 平板和电脑 ---------- */
+  @media (min-width: 600px) {
+    .hero { padding: 44px 0 72px; }
+    h1 { font-size: 32px; }
+    .steps { padding: 20px 12px 18px; }
+    .steps li { font-size: 13px; }
+    .steps b { font-size: 15px; }
+    .pad { padding: 22px; }
+  }
+  @media (min-width: 960px) {
+    .wrap { max-width: 1040px; padding: 0 32px; }
+    .hero { padding: 56px 0 88px; }
+    .hero-in { display: flex; align-items: center; justify-content: space-between; }
+    .hero-txt { flex: 1; min-width: 0; max-width: 560px; }
+    h1 { font-size: 40px; }
+    .lead { font-size: 17px; }
+    .lead span { display: block; }
+    .trust { margin-top: 18px; font-size: 14px; }
+    .hero-art { flex: none; width: 340px; margin: 0 0 0 48px; }
+    .flow { display: grid; grid-template-columns: minmax(0, 1fr) 400px; column-gap: 32px; }
+    .flow > section { grid-column: 1; }
+    .flow > #cost { grid-column: 2; grid-row: 1 / span 6; align-self: start; }
+  }
+  @media (min-width: 960px) and (min-height: 900px) {
+    .flow > #cost { position: -webkit-sticky; position: sticky; top: 16px; }
+  }
 </style>
 </head>
 <body>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <div class="eyebrow">在线报价</div>
+      <h1 id="brand"></h1>
+      <p class="lead"><span>一台放在美国的 Mac mini，只给你一个人用。</span><span>远程连上去，就像用自己的电脑。</span></p>
+      <ul class="trust">
+        <li>美国公寓住宅网络</li><li>一人一机</li><li>成本公开</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 280 104" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fdfdfe"/><stop offset=".45" stop-color="#e3e7ec"/><stop offset="1" stop-color="#aeb5be"/>
+          </linearGradient>
+          <linearGradient id="gTop" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="gGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#3ddc97" stop-opacity=".5"/><stop offset=".6" stop-color="#3ddc97" stop-opacity=".12"/><stop offset="1" stop-color="#3ddc97" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="140" cy="80" rx="136" ry="20" fill="url(#gGlow)"/>
+        <ellipse cx="140" cy="79" rx="76" ry="5" fill="#000" opacity=".35"/>
+        <rect x="62" y="16" width="156" height="62" rx="17" fill="url(#gBody)"/>
+        <rect x="80" y="16.600" width="120" height="1.400" rx=".7" fill="url(#gTop)"/>
+        <rect x="80" y="72" width="120" height="6" rx="3" fill="#000" opacity=".1"/>
+        <rect x="84" y="44" width="15" height="6" rx="3" fill="#7f8791"/>
+        <rect x="106" y="44" width="15" height="6" rx="3" fill="#7f8791"/>
+        <circle cx="134" cy="47" r="3.400" fill="#7f8791"/>
+        <circle cx="197" cy="47" r="4.500" fill="#3ddc97" opacity=".25"/>
+        <circle cx="197" cy="47" r="1.900" fill="#eafff5"/>
+      </svg>
+      <span class="pill"><i></i>放在美国 · 24 小时开机</span>
+    </div>
+  </div>
+</header>
+
 <div class="wrap">
-  <header>
-    <h1 id="brand"></h1>
-    <p>一台放在美国的 Mac mini，只给你一个人用。远程连上去，就像用自己的电脑。</p>
-    <ol class="how">
-      <li><b>① 选服务</b>在本页选好订阅和时长</li>
-      <li><b>② 发报价单</b>复制报价单，微信发给我</li>
-      <li><b>③ 付款开通</b>付款后为你购机、开账号</li>
-    </ol>
-  </header>
+  <ol class="steps card">
+    <li><span class="n">1</span><b>选服务</b>在本页选好订阅和时长</li>
+    <li><span class="n">2</span><b>发报价单</b>复制报价单，微信发给我</li>
+    <li><span class="n">3</span><b>付款开通</b>付款后为你购机、开账号</li>
+  </ol>
 
-  <section>
-    <h2><span class="n">1</span>Mac mini 专属租赁</h2>
-    <div class="card">
-      <h3>一人一机，全程独享</h3>
-      <p id="spec" style="color:var(--ink);font-weight:600;margin-bottom:4px"></p>
-      <p>机器放在美国，24 小时开机。你通过远程桌面连接使用。</p>
-      <p class="net"><b>美国公寓住宅网络</b>：真实住宅 IP，不是机房 IP，不走 VPN 和代理，不用担心因为网络环境被封号。</p>
-      <div class="prices" id="rentPrices"></div>
-      <ul class="pts" id="rentPts"></ul>
-    </div>
-  </section>
-
-  <section>
-    <h2><span class="n">2</span>AI 软件订阅</h2>
-    <div class="opts" id="plans"></div>
-  </section>
-
-  <section>
-    <h2><span class="n">3</span>预付时长</h2>
-    <div class="terms" id="terms"></div>
-  </section>
-
-  <section>
-    <h2><span class="n">4</span>费用明细（成本公开）</h2>
-    <div class="card">
-      <div id="lines"></div>
-      <p class="fine">所有价格先按美元计算，最后按汇率 <span id="fx"></span> 折算成人民币。</p>
-    </div>
-  </section>
-
-  <section>
-    <h2><span class="n">5</span>你的信息</h2>
-    <div class="card">
-      <label class="f">微信昵称（方便我对上你的报价单）
-        <input type="text" id="name" maxlength="20" autocomplete="off">
-        <div class="err" id="nameErr">请填写微信昵称</div>
-      </label>
-      <label class="f">备注（选填）
-        <textarea id="note" rows="2" maxlength="60" placeholder="例如：想订阅哪个 AI"></textarea>
-      </label>
-    </div>
-    <ul class="notes">
-      <li>你填写的内容只保存在这张报价单里，不会上传到任何服务器。</li>
-      <li>报价单 <span id="validDays"></span> 天内有效，最终价格以微信确认为准。</li>
-    </ul>
-  </section>
-
-  <section id="quote" hidden>
-    <h2><span class="n">6</span>你的报价单</h2>
-    <div class="card">
-      <pre id="quoteText"></pre>
-      <button class="btn" id="copyBtn" type="button">复制报价单</button>
-      <div class="wx">
-        <div>粘贴发到微信：<b id="wxId"></b></div>
-        <button class="btn ghost" id="copyWx" type="button">复制微信号</button>
+  <div class="flow">
+    <section id="product">
+      <div class="sec-h"><h2>Mac mini 专属租赁</h2></div>
+      <div class="card pad product">
+        <h3>一人一机，全程独享</h3>
+        <div class="chips" id="spec"></div>
+        <p class="desc">机器放在美国，24 小时开机。你通过远程桌面连接使用。</p>
+        <p class="net"><b>美国公寓住宅网络</b>：真实住宅 IP，不是机房 IP，不走 VPN 和代理，不用担心因为网络环境被封号。</p>
+        <div class="sub-h">每月租金</div>
+        <div class="ladder" id="rentPrices"></div>
+        <ul class="pts" id="rentPts"></ul>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="planSec">
+      <div class="sec-h"><h2>AI 软件订阅</h2><span class="hint">单选</span></div>
+      <div id="plans"></div>
+    </section>
+
+    <section id="termSec">
+      <div class="sec-h"><h2>预付时长</h2><span class="hint">单选</span></div>
+      <div class="terms" id="terms"></div>
+    </section>
+
+    <section id="cost">
+      <div class="sec-h"><h2>费用明细</h2><span class="tag">成本公开</span></div>
+      <div class="card pad">
+        <div id="lines"></div>
+        <p class="fine">所有价格先按美元计算，最后按汇率 <span id="fx"></span> 折算成人民币。</p>
+      </div>
+    </section>
+
+    <section id="info">
+      <div class="sec-h"><h2>你的信息</h2></div>
+      <div class="card pad">
+        <label class="f">微信号
+          <input type="text" id="name" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <div class="err" id="nameErr">请填写微信号</div>
+        </label>
+        <label class="f">备注<em>（选填）</em>
+          <textarea id="note" rows="2" maxlength="60" placeholder="例如：想订阅哪个 AI"></textarea>
+        </label>
+      </div>
+      <ul class="notes">
+        <li class="lock">你填写的内容只保存在这张报价单里，不会上传到任何服务器。</li>
+        <li class="clock">报价单 <span id="validDays"></span> 天内有效，最终价格以微信确认为准。</li>
+      </ul>
+    </section>
+
+    <section id="quote" hidden>
+      <div class="sec-h"><h2>你的报价单</h2></div>
+      <div class="card ticket">
+        <div class="ticket-top">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#0a7a52"/><path d="M7 12.400l3.300 3.300L17 8.600" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>报价单已生成</b>复制下面的内容，粘贴发到微信</div>
+        </div>
+        <div class="pad">
+          <pre id="quoteText"></pre>
+          <button class="btn" id="copyBtn" type="button">复制报价单</button>
+          <div class="wx">
+            <div>粘贴发到微信：<b id="wxId"></b></div>
+            <button class="btn ghost" id="copyWx" type="button">复制微信号</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 </div>
 
 <div class="bar">
@@ -170,7 +379,7 @@
 </div>
 
 <!-- 改了 config.js 就把 v 后面的数字加 1，客人的浏览器才会马上拿到新价格 -->
-<script src="config.js?v=5"></script>
+<script src="config.js?v=7"></script>
 <script>
 (function () {
   var S = window.SHOP, $ = function (id) { return document.getElementById(id); };
@@ -178,14 +387,16 @@
 
   document.title = S.brand + " · 在线报价";
   $("brand").textContent = S.brand;
-  $("spec").textContent = S.rental.spec;
+  // 配置里的规格用“ · ”隔开，这里拆成一个个小标签显示
+  S.rental.spec.split(" · ").forEach(function (part) { $("spec").appendChild(el("span", "", part)); });
   $("validDays").textContent = S.validDays;
-  $("fx").textContent = S.fx;
+  function showFx() { $("fx").textContent = S.fx + (S.fxDate ? "（" + S.fxDate + " 更新）" : ""); }
+  showFx();
 
   // 租金阶梯：第 1 个月、第 2 个月……之后
   var R = S.rental, M = S.machine;
   function priceCell(label, amount, perMonth) {
-    var d = el("div", "", label), s = el("strong", "", amount ? S.usd(amount) : "免费");
+    var d = el("div", "", label), s = el("strong", amount ? "" : "free", amount ? S.usd(amount) : "免费");
     if (amount && perMonth) s.appendChild(el("small", "", "/月"));
     d.appendChild(s);
     return d;
@@ -204,9 +415,9 @@
   point("租满 " + R.buyoutMonths + " 个月，补 <b>" + S.usd(S.buyout(R.buyoutMonths)) + "</b> 残值就可以把机器买走。");
   $("wxId").textContent = S.wechatId;
 
-  function option(group, value, checked, inner) {
+  function option(kind, group, value, checked, inner) {
     var l = document.createElement("label");
-    l.className = "opt";
+    l.className = "opt " + kind;
     var i = document.createElement("input");
     i.type = "radio"; i.name = group; i.value = value; i.checked = checked;
     i.autocomplete = "off"; // 刷新页面时不让浏览器恢复上次的选择，保证每次打开都是默认选项
@@ -225,17 +436,23 @@
 
   S.plans.forEach(function (p) {
     var frag = document.createDocumentFragment();
-    var left = el("div");
-    left.appendChild(el("div", "t", p.name));
-    left.appendChild(el("div", "d", p.desc + (p.tax ? " · 官方价 " + S.usd(p.list) + " + 税约 " + S.usd(p.tax) : "")));
-    var right = el("div", "p");
-    if (p.list) { right.textContent = S.usd(p.list + p.tax); right.appendChild(el("small", "", "/月")); }
-    else right.textContent = "$0";
-    frag.appendChild(left); frag.appendChild(right);
-    $("plans").appendChild(option("plan", p.id, p.id === state.plan, frag));
+    var body = el("div", "body");
+    body.appendChild(el("div", "t", p.name));
+    body.appendChild(el("div", "d", p.desc));
+    // 价格单独一行：每月实付金额，后面跟“官方价 + 税”的拆分（有税时才显示）
+    var price = el("div", "p"), amt = el("strong", "", p.list ? S.usd(p.list + p.tax) : "$0");
+    if (p.list) amt.appendChild(el("small", "", "/月"));
+    price.appendChild(amt);
+    if (p.tax) price.appendChild(el("span", "", "官方价 " + S.usd(p.list) + " + 税约 " + S.usd(p.tax)));
+    body.appendChild(price);
+    frag.appendChild(el("span", "radio")); frag.appendChild(body);
+    $("plans").appendChild(option("plan", "plan", p.id, p.id === state.plan, frag));
   });
   S.terms.forEach(function (m) {
-    $("terms").appendChild(option("term", m, m === state.months, document.createTextNode(m + " 个月")));
+    var frag = document.createDocumentFragment();
+    frag.appendChild(el("b", "", m));
+    frag.appendChild(document.createTextNode(" 个月"));
+    $("terms").appendChild(option("term", "term", m, m === state.months, frag));
   });
 
   // 租金说明，例如“第 1 个月免费，第 2 个月 $25，之后 $50/月”
@@ -259,10 +476,16 @@
     return list;
   }
 
-  function line(cls, title, desc, amount) {
-    var d = el("div", "line" + (cls ? " " + cls : "")), l = el("div");
-    l.appendChild(el("div", "t", title));
+  // 明细的一行：名称 + 怎么算的（desc）+ 为什么收（why），右边是金额
+  function line(cls, title, desc, why, amount) {
+    var d = el("div", "row" + (cls ? " " + cls : "")), l = el("div", "l");
+    // “× 3 个月”这一段不拆行，避免窄屏上只剩一个“月”字掉到下一行
+    var t = el("div", "t"), cut = title.indexOf(" × ");
+    if (cut < 0) t.textContent = title;
+    else { t.appendChild(document.createTextNode(title.slice(0, cut) + " ")); t.appendChild(el("span", "x", title.slice(cut + 1))); }
+    l.appendChild(t);
     if (desc) l.appendChild(el("div", "d", desc));
+    if (why) l.appendChild(el("div", "w", why));
     d.appendChild(l); d.appendChild(el("div", "a", amount));
     return d;
   }
@@ -270,18 +493,43 @@
   function refresh() {
     var c = S.calc(state.plan, state.months), box = $("lines");
     box.textContent = "";
-    items().forEach(function (it) { box.appendChild(line("", it[0], it[1] + "。" + it[3] + "。", S.usd(it[2]))); });
-    box.appendChild(line("", "美元小计", "", S.usd(c.usd)));
-    box.appendChild(line("sum", "合计", S.usd(c.usd) + " × 汇率 " + S.fx, S.yuan(c.rmb)));
-    box.appendChild(line("buy", "租满 " + state.months + " 个月时的买断价", "想把机器买走时另付，不含在合计里", S.usd(c.buyout)));
+    items().forEach(function (it) { box.appendChild(line("", it[0], it[1] + "。", it[3] + "。", S.usd(it[2]))); });
+    box.appendChild(line("subtotal", "美元小计", "", "", S.usd(c.usd)));
+    box.appendChild(line("sum", "合计", S.usd(c.usd) + " × 汇率 " + S.fx, "", S.yuan(c.rmb)));
+    box.appendChild(line("buy", "租满 " + state.months + " 个月时的买断价", "", "想把机器买走时另付，不含在合计里", S.usd(c.buyout)));
     $("sumLabel").textContent = "预付 " + state.months + " 个月 · " + S.usd(c.usd);
     $("sumTotal").textContent = S.yuan(c.rmb);
   }
   $("plans").addEventListener("change", function (e) { state.plan = e.target.value; refresh(); stale(); });
   $("terms").addEventListener("change", function (e) { state.months = Number(e.target.value); refresh(); stale(); });
-  $("name").addEventListener("input", stale);
+  $("name").addEventListener("input", function () {
+    stale();
+    if (this.value.trim()) { $("nameErr").style.display = "none"; this.className = ""; }
+  });
   $("note").addEventListener("input", stale);
   refresh();
+  // 汇率：打开页面时先取当天的实时中间价；取不到（比如网络不通）就用网站自带的 fx.json；
+  // 再不行就继续用 config.js 里的备用汇率
+  function applyFx(rate, date) {
+    if (!(rate > 5 && rate < 10)) return false;
+    var fx = Math.round(rate * 100) / 100;
+    if (fx !== S.fx) stale();
+    S.fx = fx; S.fxDate = date || "";
+    showFx(); refresh();
+    return true;
+  }
+  function getJson(url, ms) {
+    var opt = { cache: "no-store" }, ctl = window.AbortController ? new AbortController() : null;
+    if (ctl) { opt.signal = ctl.signal; setTimeout(function () { ctl.abort(); }, ms); }
+    return fetch(url, opt).then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); });
+  }
+  if (window.fetch) getJson(S.fxApi, 5000)
+    .then(function (d) {
+      var date = new Date(d.time_last_update_unix * 1000).toISOString().slice(0, 10);
+      if (!applyFx(d.rates.CNY, date)) throw new Error("rate");
+    })
+    .catch(function () { return getJson("fx.json", 5000).then(function (d) { applyFx(d.rate, d.date); }); })
+    .catch(function () {});
   // 浏览器从历史记录恢复页面时，可能把选项恢复成上次的，这里让金额跟着实际选中的选项走
   window.addEventListener("pageshow", function () {
     var p = document.querySelector("input[name=plan]:checked"), t = document.querySelector("input[name=term]:checked");
@@ -305,7 +553,7 @@
     var name = $("name").value.trim(), note = $("note").value.trim();
     var now = new Date(), no = quoteNo(now);
     var c = S.calc(state.plan, state.months), p = S.plan(state.plan);
-    var lines = ["【报价单】" + no, "客户：" + name, "————————"];
+    var lines = ["【报价单】" + no, "客户微信号：" + name, "————————"];
     items().forEach(function (it) { lines.push(it[0] + "：" + S.usd(it[2]), "  " + it[1]); });
     if (!p.list) lines.push("AI 订阅：" + p.name);
     lines.push(
@@ -316,15 +564,32 @@
     );
     if (note) lines.push("备注：" + note);
     lines.push("生成日期：" + ymd(now, "-") + "，" + S.validDays + " 天内有效");
-    lines.push("订单码：" + S.encode({ no: no, plan: state.plan, m: state.months, name: name, note: note, d: ymd(now, "-") }));
+    lines.push("订单码：" + S.encode({ no: no, plan: state.plan, m: state.months, name: name, note: note, d: ymd(now, "-"), fx: S.fx }));
     return lines.join("\n");
+  }
+
+  // 把报价单文字逐行放进 <pre>，只给每行加颜色和粗细；文字本身一个字都不改，复制出来和 build() 的结果完全一样
+  function show(text) {
+    var pre = $("quoteText"), rows = text.split("\n");
+    pre.textContent = "";
+    rows.forEach(function (row, i) {
+      var cls = "";
+      if (i === 0) cls = "q-h";
+      else if (row.indexOf("————") === 0) cls = "q-sep";
+      else if (row.indexOf("  ") === 0) cls = "q-sub";
+      else if (row.indexOf("合计：") === 0) cls = "q-total";
+      else if (row.indexOf("生成日期：") === 0) cls = "q-meta";
+      else if (row.indexOf("订单码：") === 0) cls = "q-code";
+      pre.appendChild(el("span", cls, row + (i < rows.length - 1 ? "\n" : "")));
+    });
   }
 
   $("genBtn").addEventListener("click", function () {
     var ok = $("name").value.trim().length > 0;
     $("nameErr").style.display = ok ? "none" : "block";
+    $("name").className = ok ? "" : "bad";
     if (!ok) { $("name").focus(); $("name").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
-    $("quoteText").textContent = build();
+    show(build());
     $("quote").hidden = false;
     $("genBtn").textContent = "重新生成";
     $("copyBtn").textContent = "复制报价单";
