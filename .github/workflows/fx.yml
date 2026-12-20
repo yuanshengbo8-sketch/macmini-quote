@@ -1,0 +1,41 @@
+name: Update exchange rate
+
+# Refreshes fx.json with the current USD to CNY mid-market rate.
+# The order page reads fx.json, so prices in RMB follow the rate without anyone editing the site.
+on:
+  schedule:
+    - cron: "40 0,6,12,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch USD to CNY
+        run: |
+          set -euo pipefail
+          data=$(curl -fsS --max-time 20 https://open.er-api.com/v6/latest/USD)
+          rate=$(echo "$data" | jq -r '.rates.CNY')
+          stamp=$(echo "$data" | jq -r '.time_last_update_unix')
+          # Refuse anything that is not a plausible rate, so a bad response never reaches customers.
+          awk -v r="$rate" 'BEGIN { exit !(r > 5 && r < 10) }'
+          printf '{"rate": %s, "date": "%s"}\n' "$rate" "$(date -u -d "@$stamp" +%F)" > fx.json
+          cat fx.json
+
+      - name: Publish if the rate changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Update exchange rate"
+          git push
+          # A push made by a workflow does not always start a Pages build, so ask for one.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || true
