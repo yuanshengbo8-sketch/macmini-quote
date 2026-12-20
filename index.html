@@ -38,6 +38,7 @@
   .pts { margin: 12px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
   .pts li { margin-bottom: 4px; }
   .pts b { color: var(--ink); }
+  .pts a { color: var(--accent); font-weight: 600; }
   .line { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
   .line:first-child { padding-top: 0; }
   .line .t { font-weight: 600; font-size: 15px; }
@@ -139,7 +140,7 @@
         <div class="err" id="nameErr">请填写微信昵称</div>
       </label>
       <label class="f">备注（选填）
-        <textarea id="note" rows="2" maxlength="60"></textarea>
+        <textarea id="note" rows="2" maxlength="60" placeholder="例如：想订阅哪个 AI"></textarea>
       </label>
     </div>
     <ul class="notes">
@@ -168,7 +169,8 @@
   </div>
 </div>
 
-<script src="config.js"></script>
+<!-- 改了 config.js 就把 v 后面的数字加 1，客人的浏览器才会马上拿到新价格 -->
+<script src="config.js?v=5"></script>
 <script>
 (function () {
   var S = window.SHOP, $ = function (id) { return document.getElementById(id); };
@@ -192,6 +194,11 @@
   $("rentPrices").appendChild(priceCell("第 " + (R.schedule.length + 1) + " 个月起", R.regular, true));
 
   function point(html) { var li = el("li"); li.innerHTML = html; $("rentPts").appendChild(li); }
+  var buy = el("li", "", "机器在 " + M.source + " 购入，标价 " + S.usd(M.price) + "，含税 " + S.usd(S.machineCost()) + "。");
+  var link = el("a", "", "查看 " + M.source + " 商品页");
+  link.href = M.url; link.target = "_blank"; link.rel = "noopener";
+  buy.appendChild(link);
+  $("rentPts").appendChild(buy);
   point("安装部署费 <b>" + S.usd(S.deployFee) + "</b>，一次性收取。");
   point("机器随时可以买走：买断价 = 机器含税价 <b>" + S.usd(S.machineCost()) + "</b> − 你已付的租金。");
   point("租满 " + R.buyoutMonths + " 个月，补 <b>" + S.usd(S.buyout(R.buyoutMonths)) + "</b> 残值就可以把机器买走。");
@@ -202,6 +209,7 @@
     l.className = "opt";
     var i = document.createElement("input");
     i.type = "radio"; i.name = group; i.value = value; i.checked = checked;
+    i.autocomplete = "off"; // 刷新页面时不让浏览器恢复上次的选择，保证每次打开都是默认选项
     var b = document.createElement("div");
     b.className = "box";
     b.appendChild(inner);
@@ -274,6 +282,13 @@
   $("name").addEventListener("input", stale);
   $("note").addEventListener("input", stale);
   refresh();
+  // 浏览器从历史记录恢复页面时，可能把选项恢复成上次的，这里让金额跟着实际选中的选项走
+  window.addEventListener("pageshow", function () {
+    var p = document.querySelector("input[name=plan]:checked"), t = document.querySelector("input[name=term]:checked");
+    if (p) state.plan = p.value;
+    if (t) state.months = Number(t.value);
+    refresh();
+  });
 
   // 选择变了以后，旧报价单不再对应当前选择，收起来避免发错
   function stale() { $("quote").hidden = true; $("genBtn").textContent = "生成报价单"; }

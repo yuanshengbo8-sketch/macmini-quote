@@ -7,7 +7,10 @@ window.SHOP = {
   fx: 7.1,                 // 美元兑人民币汇率
 
   // 机器成本（会展示给客人）
-  machine: { source: "Costco", price: 779.99, taxRate: 0.092 },
+  machine: {
+    source: "Costco", price: 779.99, taxRate: 0.092,
+    url: "https://www.costco.com/p/-/mac-mini-desktop-computer---apple-m6-chip-built-for-apple-intelligence/4000444297"
+  },
 
   // Mac mini 租赁：schedule 是前几个月各自的租金，之后每月收 regular
   rental: {
@@ -24,8 +27,8 @@ window.SHOP = {
 
   // AI 订阅：list 是月费，tax 是另收的每月税费（现在不收）。第一项是默认选中的。
   plans: [
-    { id: "plus", name: "ChatGPT $20 月租方案",  list: 20,  tax: 0, desc: "适合日常使用" },
-    { id: "pro",  name: "ChatGPT $100 月租方案", list: 100, tax: 0, desc: "用量更高，适合重度使用" }
+    { id: "plus", name: "任意 AI $20 月租方案",  list: 20,  tax: 0, desc: "任选一个 AI 的 $20 档订阅，适合日常使用" },
+    { id: "pro",  name: "任意 AI $100 月租方案", list: 100, tax: 0, desc: "任选一个 AI 的 $100 档订阅，适合重度使用" }
   ],
 
   terms: [1, 3, 6, 12],    // 可选的预付月数
