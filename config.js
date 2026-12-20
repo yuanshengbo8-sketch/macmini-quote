@@ -33,8 +33,10 @@ window.SHOP = {
   subTaxRate: 0.092,       // 订阅的销售税率，按你实际账单改
   plans: [
     { id: "plus", name: "任意 AI $20 月租方案",  list: 20,  desc: "任选一个 AI 的 $20 档订阅，适合日常使用" },
-    { id: "pro",  name: "任意 AI $100 月租方案", list: 100, desc: "任选一个 AI 的 $100 档订阅，适合重度使用" }
+    { id: "pro",  name: "任意 AI $100 月租方案", list: 100, desc: "任选一个 AI 的 $100 档订阅，适合重度使用" },
+    { id: "none", name: "不需要提供 AI 账号",   list: 0,   desc: "用你自己已有的 AI 账号，不收订阅费和账号使用费" }
   ],
+  accountFee: 10,          // 由你提供 AI 账号时，每月另收的账号使用费（选“不需要”时不收）
 
   terms: [1, 3, 6, 12],    // 可选的预付月数
   defaultTerm: 1,
@@ -72,12 +74,13 @@ window.SHOP = {
       rent: this.rentPaid(months),
       sub: subMonthly * months,
       subMonthly: subMonthly,
+      acct: p && p.list ? this.accountFee * months : 0,
       misc: this.misc * months,
       fee: this.serviceFee * months,
       deploy: this.deployFee
     };
     c.sub = this.round2(c.sub);
-    c.usd = this.round2(c.rent + c.sub + c.misc + c.fee + c.deploy);
+    c.usd = this.round2(c.rent + c.sub + c.acct + c.misc + c.fee + c.deploy);
     c.fx = fx;
     c.rmb = Math.round(c.usd * fx);
     c.buyout = this.buyout(months);

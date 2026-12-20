@@ -379,7 +379,7 @@
 </div>
 
 <!-- 改了 config.js 就把 v 后面的数字加 1，客人的浏览器才会马上拿到新价格 -->
-<script src="config.js?v=7"></script>
+<script src="config.js?v=8"></script>
 <script>
 (function () {
   var S = window.SHOP, $ = function (id) { return document.getElementById(id); };
@@ -440,10 +440,10 @@
     body.appendChild(el("div", "t", p.name));
     body.appendChild(el("div", "d", p.desc));
     // 价格单独一行：每月实付金额，后面跟“官方价 + 税”的拆分（有税时才显示）
-    var price = el("div", "p"), amt = el("strong", "", p.list ? S.usd(p.list + p.tax) : "$0");
+    var price = el("div", "p"), amt = el("strong", "", p.list ? S.usd(S.round2(p.list + p.tax + S.accountFee)) : "$0");
     if (p.list) amt.appendChild(el("small", "", "/月"));
     price.appendChild(amt);
-    if (p.tax) price.appendChild(el("span", "", "官方价 " + S.usd(p.list) + " + 税约 " + S.usd(p.tax)));
+    if (p.list) price.appendChild(el("span", "", "官方价 " + S.usd(p.list) + (p.tax ? " + 税约 " + S.usd(p.tax) : "") + " + 账号使用费 " + S.usd(S.accountFee)));
     body.appendChild(price);
     frag.appendChild(el("span", "radio")); frag.appendChild(body);
     $("plans").appendChild(option("plan", "plan", p.id, p.id === state.plan, frag));
@@ -470,6 +470,7 @@
     var n = state.months, c = S.calc(state.plan, n), p = S.plan(state.plan), x = " × " + n + " 个月";
     var list = [[R.name + x, rentDesc(n), c.rent, machineDesc]];
     if (p.list) list.push([p.name + x, (p.tax ? "官方价 " + S.usd(p.list) + " + 税约 " + S.usd(p.tax) + "，" : "") + "每月 " + S.usd(c.subMonthly), c.sub, "按官方价代付，不加价"]);
+    if (c.acct) list.push(["账号使用费" + x, "每月 " + S.usd(S.accountFee), c.acct, "AI 账号由我提供和维护"]);
     list.push(["电费和网络" + x, "每月 " + S.usd(S.misc), c.misc, "机器 24 小时开机的电费和网络分摊"]);
     list.push(["服务费" + x, "每月 " + S.usd(S.serviceFee), c.fee, "日常维护和售后，这是我的利润"]);
     list.push(["安装部署费", "一次性", c.deploy, "装机、系统设置和远程调试"]);
